@@ -17,11 +17,16 @@ As a proof-of-concept for implementing a small imperative domain specific langua
 // this is a comment
 /*
  *  this is a block comment
-*/
+ */
 ```
-  - statements, delimited by a semicolon and statement blocks delimited by curly brackets.
-  - integer, reals and string literals.
-  - variables and value assignments.
+  - statements, delimited by a semicolon; statement blocks delimited by curly brackets.
+  - decimal (integer and reals); hex, binary and string literals.
+```
+w = 0.15;
+x = 0xbada0101;
+y = 0b11110101;
+z = "world";
+`  - variables and value assignments.
 ```
 b = "hello";
 var a = 10;
@@ -40,13 +45,13 @@ for (i = 0; i < 10; i++) {
     e = c + i;
 }
 ```
-  - conditional contruct -- `if`.
+  - conditional construct -- `if`, `continue` and `break`.
 ```
 if ( c < 0 ) {
     f = 2 * e;
 }
 ```
-  - `function`s and `procedure`s.
+  - `function`s and `procedure`s. `function`s support recursion.
 ```
 procedure wait_a_bit(a) {
     wait(a * 1000);
@@ -57,10 +62,9 @@ wait_a_bit(10); // wait for 10000 cycles
 ```
 r = ceil(1.0/2.0);
 ```
-
   - misc stuff like printing, delays and system calls.
-
-        print("r = ", r);
+```
+        print("r = ", hex(r));
 ```
   
 # Development
