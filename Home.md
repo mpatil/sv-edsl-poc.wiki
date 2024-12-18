@@ -26,7 +26,8 @@ w = 0.15;
 x = 0xbada0101;
 y = 0b11110101;
 z = "world";
-`  - variables and value assignments.
+```
+  - variables and value assignments.
 ```
 b = "hello";
 var a = 10;
