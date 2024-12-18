@@ -1,1 +1,76 @@
-Welcome to the sv-edsl-poc wiki!
+A Google query for "advantages of interpreted domain specific languages" list several reasons why it is a good idea.
+Specifically for ASIC verification, scripted tests using a DSL have additional good reasons like
+
+  - scripting uvm sequence composition and scheduling.
+  - Portability through various levels of testbenches.
+  - Test code as document of intent.
+  - Runtime iterative development of tests.
+
+# A toy language as a proof of concept
+
+As a proof-of-concept for implementing a small imperative domain specific language in systemverilog, lets build one with a simple but useful grammar.
+
+# Language Features
+
+  -  C and C++ comments.
+
+        // this is a comment.
+        /*
+            this is a block comment
+            */
+
+  - statements, delimited by a semicolon and statement blocks delimited by curly brackets.
+  - integer, reals and string data types.
+  - variables and value assignments.
+
+        b = "hello";
+        var a = 10;
+
+        
+  - arithmetic and logical operations of binary and unary type.
+
+        c = a * -10;
+        
+  - bit part selections.
+
+        d = c[5:2];
+        
+  - looping contructs-- for and while.
+
+        for (i = 0; i < 10; i++) {
+            e = c + i;
+        }
+        
+  - conditional contruct -- if.
+
+        if ( c < 0 ) {
+            f = 2 * e;
+        }
+
+  - functions and procedures.
+
+        procedure wait_a_bit(a) {
+            wait(a);
+        }
+        wait(10); // wait for 10 cycles
+
+  - Some built-in functions and procedures.
+        
+        r = ceil(1.0/2.0);
+
+  - misc stuff like printing, delays and system calls.
+  
+        print("r = ", r);
+  
+# Development
+
+In general the steps towards implementing the interpreter are...
+
+  - Define a cf file for the grammar specification.
+  - Run the bncf tool to generate the parser, lexer, and the interpreter files in systemverilog.
+  - Modify the interpreter to add the semantic part.
+
+## CF file
+
+The CF file specifies the grammatical syntax of the domain specific language.
+
