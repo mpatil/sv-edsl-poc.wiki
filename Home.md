@@ -14,53 +14,54 @@ As a proof-of-concept for implementing a small imperative domain specific langua
 
   -  C and C++ style comments.
 ```
-        // this is a comment
-        /*
-         *  this is a block comment
-         */
+// this is a comment
+/*
+ *  this is a block comment
+*/
 ```
   - statements, delimited by a semicolon and statement blocks delimited by curly brackets.
   - integer, reals and string literals.
   - variables and value assignments.
-
-        b = "hello";
-        var a = 10;
-
-        
+```
+b = "hello";
+var a = 10;
+```
   - arithmetic and logical operations of binary and unary type.
-
-        c = a * -10;
-        
+```
+c = a * -10;
+```
   - bit part selections.
-
-        d = c[5:2];
-        
+```
+d = c[5:2];
+```
   - looping contructs-- `for` and `while`.
-
-        for (i = 0; i < 10; i++) {
-            e = c + i;
-        }
-        
+```
+for (i = 0; i < 10; i++) {
+    e = c + i;
+}
+```
   - conditional contruct -- `if`.
-
-        if ( c < 0 ) {
-            f = 2 * e;
-        }
-
+```
+if ( c < 0 ) {
+    f = 2 * e;
+}
+```
   - `function`s and `procedure`s.
-
-        procedure wait_a_bit(a) {
-            wait(a * 1000);
-        }
-        wait_a_bit(10); // wait for 10000 cycles
-
+```
+procedure wait_a_bit(a) {
+    wait(a * 1000);
+}
+wait_a_bit(10); // wait for 10000 cycles
+```
   - some built-in functions and procedures.
-        
-        r = ceil(1.0/2.0);
+```
+r = ceil(1.0/2.0);
+```
 
   - misc stuff like printing, delays and system calls.
-  
+
         print("r = ", r);
+```
   
 # Development
 
