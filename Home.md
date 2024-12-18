@@ -13,14 +13,14 @@ As a proof-of-concept for implementing a small imperative domain specific langua
 # Language Features
 
   -  C and C++ style comments.
-
+```
         // this is a comment
         /*
          *  this is a block comment
          */
-
+```
   - statements, delimited by a semicolon and statement blocks delimited by curly brackets.
-  - integer, reals and string data types.
+  - integer, reals and string literals.
   - variables and value assignments.
 
         b = "hello";
@@ -35,24 +35,24 @@ As a proof-of-concept for implementing a small imperative domain specific langua
 
         d = c[5:2];
         
-  - looping contructs-- for and while.
+  - looping contructs-- `for` and `while`.
 
         for (i = 0; i < 10; i++) {
             e = c + i;
         }
         
-  - conditional contruct -- if.
+  - conditional contruct -- `if`.
 
         if ( c < 0 ) {
             f = 2 * e;
         }
 
-  - functions and procedures.
+  - `function`s and `procedure`s.
 
         procedure wait_a_bit(a) {
-            wait(a);
+            wait(a * 1000);
         }
-        wait(10); // wait for 10 cycles
+        wait_a_bit(10); // wait for 10000 cycles
 
   - some built-in functions and procedures.
         
