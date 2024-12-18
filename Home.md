@@ -1,7 +1,7 @@
 A Google query for "advantages of interpreted domain specific languages" list several reasons why it is a good idea.
 Specifically for ASIC verification, scripted tests using a DSL have additional good reasons like
 
-  - scripting uvm sequence composition and scheduling.
+  - Scripting uvm sequence composition and scheduling.
   - Portability through various levels of testbenches.
   - Test code as document of intent.
   - Runtime iterative development of tests.
@@ -12,12 +12,12 @@ As a proof-of-concept for implementing a small imperative domain specific langua
 
 # Language Features
 
-  -  C and C++ comments.
+  -  C and C++ style comments.
 
-        // this is a comment.
+        // this is a comment
         /*
-            this is a block comment
-            */
+         *  this is a block comment
+         */
 
   - statements, delimited by a semicolon and statement blocks delimited by curly brackets.
   - integer, reals and string data types.
@@ -54,7 +54,7 @@ As a proof-of-concept for implementing a small imperative domain specific langua
         }
         wait(10); // wait for 10 cycles
 
-  - Some built-in functions and procedures.
+  - some built-in functions and procedures.
         
         r = ceil(1.0/2.0);
 
