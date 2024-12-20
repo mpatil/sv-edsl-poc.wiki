@@ -65,18 +65,29 @@ r = ceil(1.0/2.0);
 ```
   - misc stuff like printing, delays and system calls.
 ```
-        print("r = ", hex(r));
+print("r = ", hex(r));
 ```
   
 # Development
 
 In general the steps towards implementing the interpreter are...
 
-  - Define a cf file for the grammar specification.
+  - Define a [cf file](https://raw.githubusercontent.com/mpatil/sv-edsl-poc/refs/heads/main/C.cf) for the grammar specification.
   - Run the bncf tool to generate the parser, lexer, and the interpreter files in systemverilog.
+```
+~/.local/bin/bnfc -m --sv -o src C.cf -l
+make -C src
+```
   - Modify the interpreter to add the semantic part.
 
 ## CF file
 
 The CF file specifies the grammatical syntax of the domain specific language.
+The format is quite close to the Backus Naur Form for specifying grammars but has some tool specific differences.
+The user manual is [here](https://bnfc.readthedocs.io/). Its best to work through the simpler grammars and get familiar with the tool and the format.
+
+## The interpreter
+
+Our interpreter is a virtual machine and is implemented as a stack machine.
+The parser parses a  _program_ into a syntax tree represented by the visitor design pattern.
 
