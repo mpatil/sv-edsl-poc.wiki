@@ -1,4 +1,4 @@
-A Google query for "advantages of interpreted domain specific languages" list several reasons why it is a good idea.
+A Google query for "advantages of interpreted domain specific languages" lists several reasons why it is a good idea.
 Specifically for ASIC verification, scripted tests using a DSL have additional good reasons like
 
   - Scripting uvm sequence composition and scheduling.
